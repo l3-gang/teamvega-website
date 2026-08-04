@@ -6,6 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
         <nav class="navbar">
             <div class="nav-container">
                 <a href="${basePath}index.html" class="logo" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.6rem;"><img src="${basePath}Media and Material/VEGA Logo Vector III.png" alt="Vega Logo" style="height: 32px; width: auto;">TEAM <span>VEGA</span></a>
+                
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
                 <ul class="nav-links">
                     <li><a href="${basePath}index.html">Home</a></li>
                     <li><a href="${basePath}projects.html">Projects</a></li>
@@ -35,7 +42,29 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
 
     const navPlaceholder = document.getElementById('navbar-placeholder');
-    if (navPlaceholder) navPlaceholder.innerHTML = navbarHTML;
+    if (navPlaceholder) {
+        navPlaceholder.innerHTML = navbarHTML;
+        
+        // Mobile Menu Toggle
+        const mobileBtn = navPlaceholder.querySelector('.mobile-menu-btn');
+        const navLinks = navPlaceholder.querySelector('.nav-links');
+        
+        if (mobileBtn && navLinks) {
+            mobileBtn.addEventListener('click', () => {
+                mobileBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            const links = navLinks.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileBtn.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    }
 
     const footerPlaceholder = document.getElementById('footer-placeholder');
     if (footerPlaceholder) footerPlaceholder.innerHTML = footerHTML;
