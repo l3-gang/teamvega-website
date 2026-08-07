@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,11 @@
     <link rel="stylesheet" href="../../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <div id="navbar-placeholder"></div>
 
@@ -18,7 +22,7 @@
             <span>COMPETITION PROJECT 2026</span>
         </div>
         <h1 class="page-title">INSPACe - 2026</h1>
-        <p class="page-subtitle">High-Powered Sounding Rocket | Project Overview & Technical Outline</p>
+        <p class="page-subtitle">High-Powered Model Rocket | Project Overview & Technical Outline</p>
     </header>
 
     <main>
@@ -61,7 +65,9 @@
                 <div style="margin-top: 5rem;">
                     <div style="text-align: center; margin-bottom: 3rem;">
                         <h2 class="section-title">Simulations & Analysis</h2>
-                        <p style="color: var(--text-secondary); max-width: 650px; margin: 1rem auto 0 auto;">High-fidelity Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), and structural modal simulations for the INSPACe vehicle.</p>
+                        <p style="color: var(--text-secondary); max-width: 650px; margin: 1rem auto 0 auto;">
+                            High-fidelity Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), and
+                            structural modal simulations for the INSPACe vehicle.</p>
                     </div>
 
                     <!-- CFD Simulations -->
@@ -141,9 +147,11 @@
                                 <p>Structural load concentration at fin flutter root</p>
                             </div>
                         </div>
-                        <div class="sim-card" onclick="openLightbox('../../Media and Material/Fin III Composite - Copy.png')">
+                        <div class="sim-card"
+                            onclick="openLightbox('../../Media and Material/Fin III Composite - Copy.png')">
                             <div class="sim-media-container">
-                                <img src="../../Media and Material/Fin III Composite - Copy.png" alt="Composite Fin FEA">
+                                <img src="../../Media and Material/Fin III Composite - Copy.png"
+                                    alt="Composite Fin FEA">
                             </div>
                             <div class="sim-card-info">
                                 <h4>Composite Fin Layup FEA</h4>
@@ -161,7 +169,8 @@
                         <div class="sim-card">
                             <div class="sim-media-container">
                                 <video autoplay loop muted playsinline>
-                                    <source src="../../Media and Material/Bending Fundamental Mode Fin - Copy.mp4" type="video/mp4">
+                                    <source src="../../Media and Material/Bending Fundamental Mode Fin - Copy.mp4"
+                                        type="video/mp4">
                                 </video>
                             </div>
                             <div class="sim-card-info">
@@ -172,7 +181,8 @@
                         <div class="sim-card">
                             <div class="sim-media-container">
                                 <video autoplay loop muted playsinline>
-                                    <source src="../../Media and Material/Torsional Fundamental Mode Fin - Copy.mp4" type="video/mp4">
+                                    <source src="../../Media and Material/Torsional Fundamental Mode Fin - Copy.mp4"
+                                        type="video/mp4">
                                 </video>
                             </div>
                             <div class="sim-card-info">
@@ -187,7 +197,8 @@
                 <!-- Lightbox Modal -->
                 <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()">
                     <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-                    <img id="lightboxImg" class="lightbox-content" src="" alt="Simulation Preview" onclick="event.stopPropagation()">
+                    <img id="lightboxImg" class="lightbox-content" src="" alt="Simulation Preview"
+                        onclick="event.stopPropagation()">
                 </div>
 
                 <script>
@@ -204,7 +215,8 @@
 
                 <!-- Back Navigation Button -->
                 <div class="text-center" style="margin-top: 5rem;">
-                    <a href="../../projects.html" class="btn-sponsor" style="margin-top: 0;">&larr; Back to All Projects</a>
+                    <a href="../../projects.html" class="btn-sponsor" style="margin-top: 0;">&larr; Back to All
+                        Projects</a>
                 </div>
 
             </div>
@@ -215,4 +227,5 @@
     <script src="../../components.js?v=2" data-base="../../"></script>
     <script src="../../script.js"></script>
 </body>
+
 </html>

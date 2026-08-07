@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Blueprint | Team Vega</title>
+    <!-- Relative paths point to the root since this file resides in the 'projects' folder -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar injected dynamically -->
+    <div id="navbar-placeholder"></div>
+
+    <header class="page-header">
+        <div class="status-badge" style="margin-bottom: 1rem;">
+            <span class="status-dot"></span>
+            <!-- PROJECT STATUS: E.g., ONGOING PROJECT, COMPLETED, etc. -->
+            <span>PROJECT STATUS</span>
+        </div>
+        <!-- Project Title -->
+        <h1 class="page-title">Project Name</h1>
+        <!-- Project Subtitle / Brief Description -->
+        <p class="page-subtitle">Project Subtitle / One-line summary</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="section-container">
+
+                <!-- 1. Mission Specifications Section -->
+                <div style="margin-bottom: 2rem; text-align: center;">
+                    <h2 class="section-title">Mission Specifications</h2>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-value">Value 1</div>
+                        <div class="spec-label">Specification Label 1</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-value">Value 2</div>
+                        <div class="spec-label">Specification Label 2</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-value">Value 3</div>
+                        <div class="spec-label">Specification Label 3</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-value">Value 4</div>
+                        <div class="spec-label">Specification Label 4</div>
+                    </div>
+                </div>
+
+                <!-- 2. Simulations & Analysis (If applicable) -->
+                <div style="margin-top: 5rem;">
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <h2 class="section-title">Simulations & Analysis</h2>
+                        <p style="color: var(--text-secondary); max-width: 650px; margin: 1rem auto 0 auto;">
+                            Describe the simulation goals and analysis methodologies used here.
+                        </p>
+                    </div>
+
+                    <!-- Category Title (E.g. CFD) -->
+                    <div class="sim-section-header">
+                        <span class="tech-tag tag-sim">CFD</span>
+                        <h3>Aerodynamics & Fluid Dynamics</h3>
+                    </div>
+                    <div class="sim-grid">
+                        <!-- Sim Card with Lightbox integration -->
+                        <!-- Adjust image source relative path: ../Media and Material/<image_name> -->
+                        <div class="sim-card" onclick="openLightbox('../Media and Material/placeholder.png')">
+                            <div class="sim-media-container">
+                                <img src="../Media and Material/placeholder.png" alt="Simulation Description">
+                            </div>
+                            <div class="sim-card-info">
+                                <h4>Simulation Subtitle</h4>
+                                <p>Short explanation of parameters and results</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Title (E.g. FEA) -->
+                    <div class="sim-section-header">
+                        <span class="tech-tag tag-structural">FEA</span>
+                        <h3>Structural Analysis</h3>
+                    </div>
+                    <div class="sim-grid">
+                        <div class="sim-card" onclick="openLightbox('../Media and Material/placeholder.png')">
+                            <div class="sim-media-container">
+                                <img src="../Media and Material/placeholder.png" alt="FEA Description">
+                            </div>
+                            <div class="sim-card-info">
+                                <h4>FEA Subtitle</h4>
+                                <p>Structural mechanics or stress concentration results</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Title (E.g. Modal/Videos) -->
+                    <div class="sim-section-header">
+                        <span class="tech-tag tag-cad">Modal</span>
+                        <h3>Dynamic Analysis (Videos)</h3>
+                    </div>
+                    <div class="sim-grid sim-grid-2">
+                        <div class="sim-card">
+                            <div class="sim-media-container">
+                                <video autoplay loop muted playsinline>
+                                    <source src="../Media and Material/placeholder.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="sim-card-info">
+                                <h4>Video Analysis Subtitle</h4>
+                                <p>Explanation of vibrational or flight simulation video</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lightbox Modal for Image Previews -->
+                <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()">
+                    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+                    <img id="lightboxImg" class="lightbox-content" src="" alt="Simulation Preview" onclick="event.stopPropagation()">
+                </div>
+
+                <!-- Lightbox Functionality -->
+                <script>
+                    function openLightbox(src) {
+                        const modal = document.getElementById('lightboxModal');
+                        const img = document.getElementById('lightboxImg');
+                        img.src = src;
+                        modal.classList.add('active');
+                    }
+                    function closeLightbox() {
+                        document.getElementById('lightboxModal').classList.remove('active');
+                    }
+                </script>
+
+                <!-- Back Navigation Button -->
+                <div class="text-center" style="margin-top: 5rem;">
+                    <a href="../projects.html" class="btn-sponsor" style="margin-top: 0;">&larr; Back to All Projects</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer injected dynamically -->
+    <div id="footer-placeholder"></div>
+    <script src="../components.js?v=2" data-base="../"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

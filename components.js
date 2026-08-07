@@ -32,11 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h2>TEAM VEGA</h2>
                 <p>Contact us at: <a href="mailto:media.teamvega@gmail.com">media.teamvega@gmail.com</a></p>
                 <div class="social-links">
-                    <a href="#">Instagram</a>
-                    <a href="#">LinkedIn</a>
-                    <a href="#">GitHub</a>
+                    <a href="https://www.instagram.com/team._.vega/">Instagram</a>
+                    <a href="https://www.linkedin.com/company/team-vega-iitkgp">LinkedIn</a>
                 </div>
-                <p class="copyright">&copy; 2026 Team Vega. Ad Astra.</p>
+                <p class="copyright">&copy; 2026 Team Vega</p>
             </div>
         </footer>
     `;
@@ -44,11 +43,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const navPlaceholder = document.getElementById('navbar-placeholder');
     if (navPlaceholder) {
         navPlaceholder.innerHTML = navbarHTML;
-        
+
         // Mobile Menu Toggle
         const mobileBtn = navPlaceholder.querySelector('.mobile-menu-btn');
         const navLinks = navPlaceholder.querySelector('.nav-links');
-        
+
         if (mobileBtn && navLinks) {
             mobileBtn.addEventListener('click', () => {
                 mobileBtn.classList.toggle('active');

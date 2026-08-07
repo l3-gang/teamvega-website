@@ -5,11 +5,12 @@
     --bg-color: #05050a;
     --text-primary: #ffffff;
     --text-secondary: #94a3b8;
-    --accent: #ff4d4d; /* Rocket exhaust red */
+    --accent: #ff4d4d;
+    /* Rocket exhaust red */
     --accent-glow: rgba(255, 77, 77, 0.4);
     --surface: #11111a;
     --surface-border: #2a2a35;
-    
+
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
 }
@@ -35,7 +36,10 @@ body {
 /* ==========================================================================
    Typography
    ========================================================================== */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
     font-family: var(--font-heading);
     font-weight: 700;
 }
@@ -54,7 +58,7 @@ h1, h2, h3, h4 {
     padding: 1.5rem 0;
     background: rgba(5, 5, 10, 0.8);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     z-index: 100;
 }
 
@@ -117,7 +121,7 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(5,5,10,0.6), rgba(5,5,10,1));
+    background: linear-gradient(to bottom, rgba(5, 5, 10, 0.6), rgba(5, 5, 10, 1));
 }
 
 .hero-content {
@@ -150,9 +154,17 @@ h1, h2, h3, h4 {
 }
 
 @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 77, 77, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+    }
 }
 
 .hero-title {
@@ -228,7 +240,7 @@ h1, h2, h3, h4 {
     width: 100%;
     border-radius: 12px;
     border: 1px solid var(--surface-border);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     filter: grayscale(20%);
     transition: filter 0.3s ease;
 }
@@ -305,22 +317,55 @@ h1, h2, h3, h4 {
 }
 
 .sponsor-placeholder {
-    background: var(--surface);
-    border: 1px solid var(--surface-border);
+    background: #f0f7ff;
+    /* Light blue background for contrast */
+    border: 1px solid #bae6fd;
     border-radius: 8px;
     height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-secondary);
+    color: #1e3a8a;
+    /* Dark blue text for readability */
     font-weight: 600;
-    transition: background 0.3s ease;
+    transition: background 0.3s ease, transform 0.3s ease;
+    padding: 1rem;
+}
+
+.sponsor-placeholder img {
+    max-height: 75%;
+    max-width: 85%;
+    object-fit: contain;
 }
 
 .sponsor-placeholder:hover {
-    background: #1a1a24;
-    color: var(--text-primary);
+    background: #bae6fd;
+    color: #0f172a;
+    transform: translateY(-2px);
 }
+
+.sponsor-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f7ff;
+    /* Light blue background for logo contrast */
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.sponsor-logo:hover {
+    transform: translateY(-2px);
+}
+
+.sponsor-logo img {
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+}
+
 
 /* ==========================================================================
    Footer
@@ -464,9 +509,11 @@ footer {
 .mobile-menu-btn.active span:nth-child(1) {
     transform: translateY(9px) rotate(45deg);
 }
+
 .mobile-menu-btn.active span:nth-child(2) {
     opacity: 0;
 }
+
 .mobile-menu-btn.active span:nth-child(3) {
     transform: translateY(-9px) rotate(-45deg);
 }
@@ -475,7 +522,7 @@ footer {
     .mobile-menu-btn {
         display: flex;
     }
-    
+
     .nav-links {
         position: fixed;
         top: 0;
@@ -610,7 +657,7 @@ footer {
 .media-placeholder-box {
     width: 100%;
     height: 220px;
-    background: linear-gradient(135deg, rgba(20,20,32,0.9), rgba(10,10,18,0.9));
+    background: linear-gradient(135deg, rgba(20, 20, 32, 0.9), rgba(10, 10, 18, 0.9));
     border: 2px dashed var(--surface-border);
     display: flex;
     flex-direction: column;
@@ -882,6 +929,16 @@ footer {
     line-height: 1.2;
 }
 
+.event-card-content h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.event-card-content h3 a:hover {
+    color: var(--accent);
+}
+
 .event-location {
     color: var(--accent);
     font-family: var(--font-heading);
@@ -916,3 +973,130 @@ footer {
     }
 }
 
+/* ==========================================================================
+   Scroll-dynamic Background Logo & Streaks
+   ========================================================================== */
+#hero-bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#bg-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(85vw, 650px);
+    height: min(85vw, 650px);
+    background: url('Media and Material/VEGA Logo Vector III.png') no-repeat center;
+    background-size: contain;
+    opacity: 0.2;
+    /* Subtle background logo for maximum text contrast */
+    filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.2));
+    will-change: opacity, transform;
+}
+
+#streaks-svg {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 280px;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.85));
+}
+
+.flame-streak {
+    will-change: stroke-dashoffset;
+}
+
+/* ==========================================================================
+   Split Hero Title ("WE ARE" [LOGO SPACE] "VEGA")
+   ========================================================================== */
+.hero-title.split-title {
+    display: grid;
+    grid-template-columns: 1fr min(35vw, 360px) 1fr;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 2rem;
+    transform: translateX(-1.2vw);
+}
+
+.title-left {
+    justify-self: end;
+    text-align: right;
+    white-space: nowrap;
+    background: linear-gradient(to right, #ffffff, #a3a3a3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-space {
+    width: 100%;
+    height: 100%;
+}
+
+.title-right {
+    justify-self: start;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.vega-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.vega-letter {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff8a8a, #ff2a2a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: filter 0.2s ease;
+}
+
+@media (max-width: 768px) {
+    #bg-logo {
+        width: 85vw;
+        height: 85vw;
+        opacity: 0.15;
+    }
+
+    #streaks-svg {
+        width: 90vw;
+    }
+
+    .hero-title.split-title {
+        padding: 0 1rem;
+    }
+
+    .logo-space {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title.split-title {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .title-left {
+        text-align: center;
+    }
+
+    .title-right {
+        text-align: center;
+    }
+}
