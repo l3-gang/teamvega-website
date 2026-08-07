@@ -1023,9 +1023,9 @@ footer {
    ========================================================================== */
 .hero-title.split-title {
     display: grid;
-    grid-template-columns: 1fr min(35vw, 360px) 1fr;
+    grid-template-columns: 1fr min(48vw, 600px) 1fr;
     align-items: center;
-    max-width: 1100px;
+    max-width: 1400px;
     margin: 0 auto;
     width: 100%;
     padding: 0 2rem;
