@@ -95,5 +95,6 @@ Keep this table up to date after every publish.
 
 | Version | Date | Git tag | Backup branch | Notes |
 |---|---|---|---|---|
-| v1 (original) | before 2026-12-23 | `live-v1-2026-12-23` (to be created) | `backup/live-v1` (to be created) | Site live on teamvega.space before the redesign |
-| v2 (redesign) | unpublished | not yet | not yet | Dark scroll-choreographed hero, V1, Guided Parafoil CanSat, VegaBond placeholder, events restructure, favicons. Local preview only. |
+| v1 (original) | before 2026-12-23 | `live-v1-2026-12-23` | `backup/live-v1` | Site live on teamvega.space before the redesign. Restore point. |
+| v2 (redesign) | 2026-12-23 | `live-v2-2026-12-23` | `release/v2` | Dark scroll-choreographed hero, V1, Guided Parafoil CanSat, VegaBond placeholder, events restructure, favicons. Published to master (commit 5cf7e3a). Restore point before v3. |
+| v3 | 2026-12-24 | `live-v3-2026-12-24` | `release/v3` | Homepage intro autoscroll (stops on user input). |

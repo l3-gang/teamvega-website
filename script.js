@@ -143,6 +143,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let ticking = false;
+
+    // Intro autoscroll: gently plays the hero choreography from the top until the user interacts
+    if (!prefersReducedMotion && heroDomain && heroStage && window.scrollY < 5) {
+        const AUTOSCROLL_SECONDS = 13;
+        let autoActive = true;
+        let autoPos = 0;
+        let lastTs = null;
+
+        const stopAutoscroll = () => {
+            if (!autoActive) return;
+            autoActive = false;
+            ['wheel', 'touchstart', 'touchmove', 'mousedown', 'keydown'].forEach((evt) => {
+                window.removeEventListener(evt, stopAutoscroll);
+            });
+        };
+        ['wheel', 'touchstart', 'touchmove', 'mousedown', 'keydown'].forEach((evt) => {
+            window.addEventListener(evt, stopAutoscroll, { passive: true });
+        });
+
+        const autoStep = (ts) => {
+            if (!autoActive) return;
+            const maxScroll = Math.max(1, heroDomain.offsetHeight - heroStage.offsetHeight);
+            if (lastTs === null) lastTs = ts;
+            const dt = Math.min(0.05, (ts - lastTs) / 1000);
+            lastTs = ts;
+            autoPos += (maxScroll / AUTOSCROLL_SECONDS) * dt;
+            if (autoPos >= maxScroll) {
+                window.scrollTo({ top: maxScroll, behavior: 'instant' });
+                stopAutoscroll();
+                return;
+            }
+            window.scrollTo({ top: autoPos, behavior: 'instant' });
+            window.requestAnimationFrame(autoStep);
+        };
+        // Short beat of pitch black before the intro starts moving
+        window.setTimeout(() => {
+            if (autoActive) window.requestAnimationFrame(autoStep);
+        }, 600);
+    }
     const updateOnScroll = () => {
         const scrollY = window.scrollY;
 
@@ -502,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: 'Guided Parafoil CanSat',
                 href: 'projects/inspace-2026.html',
                 image: 'Media and Material/Guidedparafoil_cutout.png',
-                description: '1 kg steerable parafoil CAN-7U-SAT payload deployed from V1 for autonomous guided descent at IN-SPACe 2026 and BSX 2026.',
+                description: '1 kg steerable parafoil CAN-7U-SAT payload (deployed from V1) for autonomous guided descent',
                 color: '#1e5eff',
                 tintIntensity: 0.56,
                 spriteHeight: '140px',
@@ -512,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: 'VegaBond',
                 href: 'projects.html',
                 image: 'Media and Material/V1_viz_cutout.png',
-                description: 'Placeholder project. Details coming soon.',
+                description: 'Coming Soon™',
                 color: '#ff7b1c',
                 tintIntensity: 0.52,
                 spriteHeight: '224px',
