@@ -1,33 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | Team Vega</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div id="navbar-placeholder"></div>
 
     <header class="page-header">
-        <h1 class="page-title">Contact Us</h1>
-        <p class="page-subtitle">Get in touch with Team Vega.</p>
+        <div class="page-header-inner">
+            <h1 class="page-title">Contact Us</h1>
+            <p class="page-subtitle">Get in touch with Team Vega.</p>
+        </div>
     </header>
 
     <main>
         <section class="section">
-            <div class="section-container" style="max-width: 600px; text-align: center;">
-                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Whether you are a student interested in joining, a potential sponsor, or just a space enthusiast, we'd love to hear from you!</p>
-                <div style="background: var(--surface); padding: 3rem; border-radius: 12px; border: 1px solid var(--surface-border);">
-                    <h3 style="margin-bottom: 1rem; color: var(--accent);">Email Us</h3>
-                    <p><a href="mailto:media.teamvega@gmail.com" style="color: var(--text-primary); font-size: 1.2rem; text-decoration: none; font-weight: 600;">media.teamvega@gmail.com</a></p>
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="prose-block">
+                        <h2 class="section-heading">Connect With the Team</h2>
+                        <p>
+                            Whether you are a student interested in joining, a potential sponsor, or just a space
+                            enthusiast, we'd love to hear from you!
+                        </p>
+                        <div style="margin-top: 1.75rem;">
+                            <a href="sponsorship.html" class="btn-secondary">Sponsorship Information</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <h2>Email Us</h2>
+                        <p>For corporate sponsorship inquiries, media, faculty collaboration, and general questions:</p>
+                        <a href="mailto:media.teamvega@gmail.com" class="contact-email-link">media.teamvega@gmail.com</a>
+
+                        <ul class="contact-social-list">
+                            <li>
+                                <a href="https://www.instagram.com/team._.vega/" target="_blank" rel="noopener noreferrer">
+                                    Instagram (@team._.vega)
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/company/team-vega-iitkgp" target="_blank" rel="noopener noreferrer">
+                                    LinkedIn (Team Vega, IIT Kharagpur)
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <div id="footer-placeholder"></div>
-    <script src="components.js?v=2"></script>
+    <script src="components.js?v=3"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>

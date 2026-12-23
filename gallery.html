@@ -1,29 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery | Team Vega</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div id="navbar-placeholder"></div>
 
     <header class="page-header">
-        <h1 class="page-title">Gallery</h1>
-        <p class="page-subtitle">Photos from our builds, tests, and launches.</p>
+        <div class="page-header-inner">
+            <h1 class="page-title">Gallery</h1>
+            <p class="page-subtitle">Photos from our builds, tests, and launches.</p>
+        </div>
     </header>
 
     <main>
         <section class="section">
-            <div class="section-container">
-                <p class="text-center" style="color: var(--text-secondary); font-size: 1.2rem;">Stay tuned — gallery content is on its way!</p>
+            <div class="container">
+                <div class="empty-state-panel">
+                    <h2>Gallery Coming Soon</h2>
+                    <p>Stay tuned, gallery content is on its way!</p>
+                    <a href="projects/inspace-2026.html" class="inline-arrow-link">
+                        <span>View IN-SPACe 2026 Simulations &amp; Analysis</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </section>
     </main>
 
     <div id="footer-placeholder"></div>
-    <script src="components.js?v=2"></script>
+    <script src="components.js?v=3"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>

@@ -4,72 +4,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Vega | Student Rocketry</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Team Vega | Collegiate Rocketry, IIT Kharagpur</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <div id="navbar-placeholder"></div>
 
-    <header class="hero">
-        <div class="hero-overlay"></div>
-        <div id="hero-bg-container">
-            <div id="bg-logo"></div>
-            <svg id="streaks-svg" viewBox="-250 0 1000 280" preserveAspectRatio="xMidYMin meet">
-                <defs>
-                    <linearGradient id="streakGrad1" x1="250" y1="10" x2="-250" y2="260" gradientUnits="userSpaceOnUse">
-                        <stop id="stop1-1" offset="0%" stop-color="transparent"/>
-                        <stop id="stop1-2" offset="0%" stop-color="#c084fc" stop-opacity="0"/>
-                        <stop id="stop1-3" offset="25%" stop-color="#e879f9" stop-opacity="0"/>
-                        <stop id="stop1-4" offset="50%" stop-color="transparent"/>
-                    </linearGradient>
-                    <linearGradient id="streakGrad2" x1="250" y1="10" x2="-50" y2="265" gradientUnits="userSpaceOnUse">
-                        <stop id="stop2-1" offset="0%" stop-color="transparent"/>
-                        <stop id="stop2-2" offset="0%" stop-color="#a855f7" stop-opacity="0"/>
-                        <stop id="stop2-3" offset="25%" stop-color="#d8b4fe" stop-opacity="0"/>
-                        <stop id="stop2-4" offset="50%" stop-color="transparent"/>
-                    </linearGradient>
-                    <linearGradient id="streakGrad3" x1="250" y1="10" x2="550" y2="265" gradientUnits="userSpaceOnUse">
-                        <stop id="stop3-1" offset="0%" stop-color="transparent"/>
-                        <stop id="stop3-2" offset="0%" stop-color="#a855f7" stop-opacity="0"/>
-                        <stop id="stop3-3" offset="25%" stop-color="#d8b4fe" stop-opacity="0"/>
-                        <stop id="stop3-4" offset="50%" stop-color="transparent"/>
-                    </linearGradient>
-                    <linearGradient id="streakGrad4" x1="250" y1="10" x2="750" y2="260" gradientUnits="userSpaceOnUse">
-                        <stop id="stop4-1" offset="0%" stop-color="transparent"/>
-                        <stop id="stop4-2" offset="0%" stop-color="#c084fc" stop-opacity="0"/>
-                        <stop id="stop4-3" offset="25%" stop-color="#e879f9" stop-opacity="0"/>
-                        <stop id="stop4-4" offset="50%" stop-color="transparent"/>
-                    </linearGradient>
-                </defs>
-                <!-- Fountain Spreading Parabolic Bezier Curves -->
-                <path class="flame-streak" d="M 250,10 C 250,150 -100,260 -250,260" fill="none" stroke="url(#streakGrad1)" stroke-width="2.2" stroke-linecap="round"/>
-                <path class="flame-streak" d="M 250,10 C 250,150 50,265 -50,265" fill="none" stroke="url(#streakGrad2)" stroke-width="2.2" stroke-linecap="round"/>
-                <path class="flame-streak" d="M 250,10 C 250,150 450,265 550,265" fill="none" stroke="url(#streakGrad3)" stroke-width="2.2" stroke-linecap="round"/>
-                <path class="flame-streak" d="M 250,10 C 250,150 600,260 750,260" fill="none" stroke="url(#streakGrad4)" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-        </div>
-        <div class="hero-content">
-            <h1 class="hero-title split-title">
-                <span class="title-left">WE ARE</span>
-                <div class="logo-space"></div>
-                <span class="title-right vega-word">
-                    <span class="vega-letter">V</span><span class="vega-letter">E</span><span class="vega-letter">G</span><span class="vega-letter">A</span>
-                </span>
-            </h1>
-            <p class="hero-subtitle">Reaching new heights in collegiate rocketry and student engineering excellence.</p>
-            <a href="sponsorship.html" class="btn-sponsor">Become a Sponsor</a>
-        </div>
-    </header>
+    <div class="hero-scroll-domain" id="hero-domain">
+        <header class="hero" id="hero-stage">
+            <div class="hero-curves" aria-hidden="true">
+                <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <!-- Soft atmospheric Gaussian blur filters for thinner, filled glowing streaks -->
+                        <filter id="trailGlowSoft" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="7" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <filter id="trailGlowCore" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="1.8" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+
+                        <!-- Pure circular astronomical star glow -->
+                        <filter id="starGlow" x="-120%" y="-120%" width="340%" height="340%">
+                            <feGaussianBlur stdDeviation="3.2" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+
+                        <!-- Pure circular illumination gradients for namesake Star Vega -->
+                        <radialGradient id="vegaHalo" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#b794ff" stop-opacity="0.65" />
+                            <stop offset="45%" stop-color="#7c5ce6" stop-opacity="0.22" />
+                            <stop offset="100%" stop-color="#7c5ce6" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="vegaCorona" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                            <stop offset="40%" stop-color="#e6d6ff" stop-opacity="0.88" />
+                            <stop offset="100%" stop-color="#b794ff" stop-opacity="0" />
+                        </radialGradient>
+
+                        <!-- Color-matched circular radiating blob gradients for traveling streak tips -->
+                        <radialGradient id="sparkCrimson" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                            <stop offset="38%" stop-color="#ff6ea8" stop-opacity="0.85" />
+                            <stop offset="72%" stop-color="#b31955" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="#b31955" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="sparkViolet" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                            <stop offset="38%" stop-color="#b79eff" stop-opacity="0.85" />
+                            <stop offset="72%" stop-color="#5a3fd4" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="#5a3fd4" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="sparkSilver" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                            <stop offset="42%" stop-color="#dbe6ff" stop-opacity="0.8" />
+                            <stop offset="75%" stop-color="#6b7fa3" stop-opacity="0.2" />
+                            <stop offset="100%" stop-color="#6b7fa3" stop-opacity="0" />
+                        </radialGradient>
+
+                        <!-- Luminous streak gradients fading cleanly to 0 at both ends -->
+                        <linearGradient id="trailCrimson" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8b1042" stop-opacity="0" />
+                            <stop offset="22%" stop-color="#d6246c" stop-opacity="0.72" />
+                            <stop offset="52%" stop-color="#ff8ec0" stop-opacity="0.96" />
+                            <stop offset="80%" stop-color="#b31955" stop-opacity="0.58" />
+                            <stop offset="100%" stop-color="#8b1042" stop-opacity="0" />
+                        </linearGradient>
+                        <linearGradient id="trailViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3a2485" stop-opacity="0" />
+                            <stop offset="22%" stop-color="#684bd8" stop-opacity="0.65" />
+                            <stop offset="50%" stop-color="#b8a6ff" stop-opacity="0.88" />
+                            <stop offset="78%" stop-color="#5137b3" stop-opacity="0.5" />
+                            <stop offset="100%" stop-color="#3a2485" stop-opacity="0" />
+                        </linearGradient>
+                        <linearGradient id="trailSilver" x1="0%" y1="50%" x2="100%" y2="50%">
+                            <stop offset="0%" stop-color="#4c5d80" stop-opacity="0" />
+                            <stop offset="24%" stop-color="#8fa3c7" stop-opacity="0.45" />
+                            <stop offset="50%" stop-color="#eef3ff" stop-opacity="0.7" />
+                            <stop offset="78%" stop-color="#8fa3c7" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#4c5d80" stop-opacity="0" />
+                        </linearGradient>
+
+                        <!-- Subtle central atmosphere wash behind emblem -->
+                        <radialGradient id="emblemBlend" cx="50%" cy="44%" r="48%">
+                            <stop offset="0%" stop-color="#512c94" stop-opacity="0.12" />
+                            <stop offset="48%" stop-color="#98124b" stop-opacity="0.04" />
+                            <stop offset="100%" stop-color="#040508" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <rect id="hero-ambient-wash" width="1440" height="820" fill="url(#emblemBlend)" opacity="0" />
+
+                    <!-- Compact Lyra Constellation above the VEGA emblem scaled to 60% (pure circular pinpoint stars, Vega appears LAST) -->
+                    <g id="lyra-constellation" transform="translate(718, 130) scale(0.6) translate(-718, -130)">
+                        <path class="lyra-line" id="lyra-line-1" d="M 632,186 L 704,182" fill="none" stroke="#9fb2d1" stroke-width="1.7" stroke-opacity="0.58" stroke-linecap="round" />
+                        <path class="lyra-line" id="lyra-line-2" d="M 704,182 L 722,124" fill="none" stroke="#9fb2d1" stroke-width="1.7" stroke-opacity="0.58" stroke-linecap="round" />
+                        <path class="lyra-line" id="lyra-line-3" d="M 722,124 L 654,128" fill="none" stroke="#9fb2d1" stroke-width="1.7" stroke-opacity="0.58" stroke-linecap="round" />
+                        <path class="lyra-line" id="lyra-line-4" d="M 654,128 L 632,186" fill="none" stroke="#9fb2d1" stroke-width="1.7" stroke-opacity="0.58" stroke-linecap="round" />
+                        <path class="lyra-line" id="lyra-line-5" d="M 722,124 L 804,116" fill="none" stroke="#9fb2d1" stroke-width="1.7" stroke-opacity="0.58" stroke-linecap="round" />
+                        <path class="lyra-line" id="lyra-line-6" d="M 804,116 L 754,72" fill="none" stroke="#9fb2d1" stroke-width="1.7" stroke-opacity="0.58" stroke-linecap="round" />
+                        <path class="lyra-line" id="lyra-line-7" d="M 722,124 L 754,72" fill="none" stroke="#b9a4f5" stroke-width="2" stroke-opacity="0.72" stroke-linecap="round" />
+
+                        <!-- Pure circular astronomical pinpoint stars -->
+                        <g class="lyra-star" id="lyra-star-gamma" transform="translate(632, 186)">
+                            <circle r="7.5" fill="#d6e2ff" opacity="0.24" filter="url(#starGlow)" />
+                            <circle r="3" fill="#f2f6ff" />
+                        </g>
+                        <g class="lyra-star" id="lyra-star-beta" transform="translate(704, 182)">
+                            <circle r="8" fill="#d6e2ff" opacity="0.26" filter="url(#starGlow)" />
+                            <circle r="3.2" fill="#f2f6ff" />
+                        </g>
+                        <g class="lyra-star" id="lyra-star-zeta" transform="translate(722, 124)">
+                            <circle r="7" fill="#d6e2ff" opacity="0.22" filter="url(#starGlow)" />
+                            <circle r="2.8" fill="#f2f6ff" />
+                        </g>
+                        <g class="lyra-star" id="lyra-star-delta" transform="translate(654, 128)">
+                            <circle r="7" fill="#d6e2ff" opacity="0.22" filter="url(#starGlow)" />
+                            <circle r="2.8" fill="#f2f6ff" />
+                        </g>
+                        <g class="lyra-star" id="lyra-star-epsilon" transform="translate(804, 116)">
+                            <circle r="7.5" fill="#d6e2ff" opacity="0.24" filter="url(#starGlow)" />
+                            <circle r="3" fill="#f2f6ff" />
+                        </g>
+                        <!-- Alpha Lyrae (Vega): appears LAST like a normal star, then illuminates smoothly as VEGA wave runs -->
+                        <g class="lyra-star" id="lyra-star-vega" transform="translate(754, 72)">
+                            <circle id="vega-star-halo" r="30" fill="url(#vegaHalo)" opacity="0" />
+                            <circle id="vega-star-mid" r="10.5" fill="url(#vegaCorona)" opacity="0" />
+                            <circle id="vega-star-core" r="3.2" fill="#f2f6ff" />
+                        </g>
+                    </g>
+
+                    <!-- Trail 3: Thin silver-lavender glowing streak + color-matched radiating blob tip -->
+                    <g class="trail-group" id="trail-group-3">
+                        <path class="trail-path" id="trail-3-aura" d="M -100,565 C 350,385 1030,370 1540,485" fill="none" stroke="url(#trailSilver)" stroke-width="5.5" stroke-linecap="round" opacity="0.32" filter="url(#trailGlowSoft)" />
+                        <path class="trail-path" id="trail-3-core" d="M -100,565 C 350,385 1030,370 1540,485" fill="none" stroke="url(#trailSilver)" stroke-width="1.25" stroke-linecap="round" filter="url(#trailGlowCore)" />
+                        <g class="trail-spark" id="trail-spark-3">
+                            <circle r="11" fill="url(#sparkSilver)" />
+                            <circle r="2.4" fill="#ffffff" />
+                        </g>
+                    </g>
+
+                    <!-- Trail 2: Thin royal-violet glowing streak + color-matched radiating blob tip -->
+                    <g class="trail-group" id="trail-group-2">
+                        <path class="trail-path" id="trail-2-aura" d="M -80,645 C 390,370 970,350 1520,685" fill="none" stroke="url(#trailViolet)" stroke-width="7" stroke-linecap="round" opacity="0.44" filter="url(#trailGlowSoft)" />
+                        <path class="trail-path" id="trail-2-core" d="M -80,645 C 390,370 970,350 1520,685" fill="none" stroke="url(#trailViolet)" stroke-width="1.6" stroke-linecap="round" filter="url(#trailGlowCore)" />
+                        <g class="trail-spark" id="trail-spark-2">
+                            <circle r="13" fill="url(#sparkViolet)" />
+                            <circle r="2.8" fill="#ffffff" />
+                        </g>
+                    </g>
+
+                    <!-- Trail 1: Primary thin incandescent crimson-rose glowing streak + color-matched radiating blob tip -->
+                    <g class="trail-group" id="trail-group-1">
+                        <path class="trail-path" id="trail-1-aura" d="M -60,730 C 370,340 1010,320 1500,590" fill="none" stroke="url(#trailCrimson)" stroke-width="8.5" stroke-linecap="round" opacity="0.5" filter="url(#trailGlowSoft)" />
+                        <path class="trail-path" id="trail-1-core" d="M -60,730 C 370,340 1010,320 1500,590" fill="none" stroke="url(#trailCrimson)" stroke-width="2" stroke-linecap="round" filter="url(#trailGlowCore)" />
+                        <g class="trail-spark" id="trail-spark-1">
+                            <circle r="15" fill="url(#sparkCrimson)" />
+                            <circle r="3.2" fill="#ffffff" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="hero-inner">
+                <h1 class="hero-split">
+                    <span class="hero-word hero-word-left" id="hero-word-left"><span class="hero-subword" id="hero-word-we">WE</span> <span class="hero-subword" id="hero-word-are">ARE</span></span>
+                    <span class="hero-emblem-wrap" id="hero-emblem">
+                        <img src="Media and Material/VEGA Logo Vector III.png" alt="Team Vega rocket emblem">
+                    </span>
+                    <span class="hero-word hero-word-right" id="hero-word-right">VEGA</span>
+                </h1>
+                <p class="hero-subtitle" id="hero-subtitle">
+                    Reaching new heights in collegiate rocketry and student engineering excellence.
+                </p>
+                <div class="hero-actions" id="hero-actions">
+                    <a href="sponsorship.html" class="hero-btn hero-btn-sponsor" id="hero-btn-sponsor">
+                        <span class="hero-btn-bg" id="hero-btn-sponsor-bg" aria-hidden="true"></span>
+                        <span class="hero-btn-label">Become a Sponsor</span>
+                    </a>
+                    <a href="projects.html" class="hero-btn hero-btn-explore" id="hero-btn-explore">
+                        <span class="hero-btn-label">Explore Projects</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <main>
+        <section id="highlights" class="overview-strip" aria-label="Team Vega highlights">
+            <div class="container">
+                <div class="overview-grid">
+                    <div class="overview-item overview-item-rockets reveal-on-scroll">
+                        <!-- Expandable showcase rendered by window.TeamVega.renderExpandableShowcase() in script.js -->
+                        <div class="rocket-showcase" id="rocket-showcase">
+                            <a href="projects/inspace-2026.html" class="rocket-tab">
+                                <div class="rocket-tab-visual" aria-hidden="true">
+                                    <div class="rocket-tab-sprite" style="--rocket-img: url('Media and Material/V1_viz_cutout.png');">
+                                        <img src="Media and Material/V1_viz_cutout.png" alt="">
+                                        <span class="rocket-tab-tint"></span>
+                                    </div>
+                                </div>
+                                <div class="rocket-tab-content">
+                                    <h2 class="rocket-tab-name">V1</h2>
+                                    <div class="rocket-tab-details">
+                                        <p>High-powered sounding rocket and 1 kg CAN-7U-SAT engineered for a 1000m target apogee, presented at IN-SPACe 2026 and BSX 2026.</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <a href="projects.html" class="overview-meta overview-meta-link">
+                            <span>View Project &amp; Simulations</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="overview-item overview-item-events reveal-on-scroll">
+                        <div class="event-list-tabs" aria-label="Recent events">
+                            <a href="events.html#inspace-2026" class="event-list-row">
+                                <div class="event-list-row-main">
+                                    <h3>IN-SPACe Model Rocketry Competition 2026</h3>
+                                    <span>V1 &amp; Guided Parafoil CanSat &bull; Completed</span>
+                                </div>
+                                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                            <a href="events.html#bsx-2026" class="event-list-row">
+                                <div class="event-list-row-main">
+                                    <h3>Bengaluru Space Expo 2026</h3>
+                                    <span>7-9 Sep 2026 &bull; BIEC, Bengaluru &bull; V1 &amp; CanSat</span>
+                                </div>
+                                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                        <a href="events.html" class="overview-meta overview-meta-link">
+                            <span>Events</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <a href="sponsorship.html" class="overview-item reveal-on-scroll">
+                        <div>
+                            <h2>Partner With Team Vega</h2>
+                            <p>Supported by SolidWorks and Ansys. Review our sponsorship brochure or connect directly with our IIT Kharagpur team.</p>
+                        </div>
+                        <span class="overview-meta">
+                            <span>Sponsorship Brochure</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <div id="footer-placeholder"></div>
-    <script src="components.js?v=2"></script>
-    <script src="script.js"></script>
+    <script src="components.js?v=7"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>

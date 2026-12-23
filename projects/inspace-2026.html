@@ -4,79 +4,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INSPACe - 2026 | Team Vega</title>
+    <title>V1 | Projects | Team Vega</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="stylesheet" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="page-technical">
     <div id="navbar-placeholder"></div>
 
     <header class="page-header">
-        <div class="status-badge" style="margin-bottom: 1rem;">
-            <span class="status-dot"></span>
-            <span>COMPETITION PROJECT</span>
+        <div class="page-header-inner">
+            <h1 class="page-title">V1</h1>
+            <p class="page-subtitle">High-Powered Model Rocket and CAN-7U-SAT</p>
+            <div class="page-meta-row">
+                <span class="meta-pill">Sounding Rocket</span>
+                <span class="meta-pill meta-pill-indigo">Presented at IN-SPACe 2026 &amp; BSX 2026</span>
+            </div>
         </div>
-        <h1 class="page-title">IN-SPACe - 2026</h1>
-        <p class="page-subtitle">High-Powered Model Rocket and CAN-7U-SAT</p>
     </header>
 
     <main>
         <section class="section">
-            <div class="section-container">
+            <div class="container">
+                <h2 class="section-heading">Vehicle Specifications</h2>
+                <p class="section-lead">Core flight parameters and recovery architecture for V1, presented at IN-SPACe Model Rocketry Competition 2026 and Bengaluru Space Expo 2026.</p>
 
-                <!-- Key Specifications -->
-                <div style="margin-bottom: 2rem; text-align: center;">
-                    <h2 class="section-title">Mission Specifications</h2>
+                <div class="spec-table-wrap">
+                    <div class="specs-grid">
+                        <div class="spec-card">
+                            <div class="spec-label">Target Apogee</div>
+                            <div class="spec-value">1000m</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Motor</div>
+                            <div class="spec-value">COTS KNSB</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Recovery System</div>
+                            <div class="spec-value">Single Stage Reefed</div>
+                        </div>
+                        <div class="spec-card">
+                            <div class="spec-label">Payload Capacity</div>
+                            <div class="spec-value">1 kg</div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="specs-grid">
-                    <div class="spec-card">
-                        <div class="spec-value">1000m</div>
-                        <div class="spec-label">Target Apogee</div>
-                    </div>
-                    <div class="spec-card">
-                        <div class="spec-value">COTS KNSB</div>
-                        <div class="spec-label">Motor</div>
-                    </div>
-                    <div class="spec-card">
-                        <div class="spec-value">Single Stage Reefed</div>
-                        <div class="spec-label">Recovery System</div>
-                    </div>
-                    <div class="spec-card">
-                        <div class="spec-value">1 kg</div>
-                        <div class="spec-label">Payload Capacity</div>
-                    </div>
-                </div>
+                <h2 class="section-heading">Simulations &amp; Analysis</h2>
+                <p class="section-lead">
+                    High-fidelity Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), and structural
+                    modal simulations for V1. Select any simulation plate to inspect full resolution.
+                </p>
 
-                <!-- Project Status -->
-                <div style="margin-top: 4rem; text-align: center;">
-                    <span class="status-badge" style="margin-bottom: 0;">
-                        <span class="status-dot"></span>
-                        <span>ONGOING PROJECT</span>
-                    </span>
-                </div>
-
-                <!-- Simulations & Analysis Section -->
-                <div style="margin-top: 5rem;">
-                    <div style="text-align: center; margin-bottom: 3rem;">
-                        <h2 class="section-title">Simulations & Analysis</h2>
-                        <p style="color: var(--text-secondary); max-width: 650px; margin: 1rem auto 0 auto;">
-                            High-fidelity Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), and
-                            structural modal simulations for the INSPACe vehicle.</p>
-                    </div>
-
-                    <!-- CFD Simulations -->
+                <!-- CFD Simulations -->
+                <div class="sim-group">
                     <div class="sim-section-header">
+                        <h3>Aerodynamics &amp; Fluid Dynamics</h3>
                         <span class="tech-tag tag-sim">CFD</span>
-                        <h3>Aerodynamics & Fluid Dynamics</h3>
                     </div>
                     <div class="sim-grid">
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/CFD I.png')">
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/CFD I.png', 'Pressure Field Contour')"
+                            onkeydown="handleCardKey(event, '../Media and Material/CFD I.png', 'Pressure Field Contour')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/CFD I.png" alt="CFD Pressure Contour">
                             </div>
@@ -84,8 +78,10 @@
                                 <h4>Pressure Field Contour</h4>
                                 <p>High-speed surface pressure distribution analysis</p>
                             </div>
-                        </div>
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/CFD II.png')">
+                        </article>
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/CFD II.png', 'Velocity Streamlines')"
+                            onkeydown="handleCardKey(event, '../Media and Material/CFD II.png', 'Velocity Streamlines')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/CFD II.png" alt="CFD Velocity Streamlines">
                             </div>
@@ -93,8 +89,10 @@
                                 <h4>Velocity Streamlines</h4>
                                 <p>Airflow velocity vector contours and boundary layer</p>
                             </div>
-                        </div>
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/CFD IX.png')">
+                        </article>
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/CFD IX.png', 'Full Vehicle Flow Field')"
+                            onkeydown="handleCardKey(event, '../Media and Material/CFD IX.png', 'Full Vehicle Flow Field')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/CFD IX.png" alt="CFD Vehicle Flow Field">
                             </div>
@@ -102,8 +100,10 @@
                                 <h4>Full Vehicle Flow Field</h4>
                                 <p>Transonic vehicle airflow simulation</p>
                             </div>
-                        </div>
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/Supersonic - Copy.png')">
+                        </article>
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/Supersonic - Copy.png', 'Supersonic Shock Profile')"
+                            onkeydown="handleCardKey(event, '../Media and Material/Supersonic - Copy.png', 'Supersonic Shock Profile')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/Supersonic - Copy.png" alt="Supersonic Simulation">
                             </div>
@@ -111,34 +111,42 @@
                                 <h4>Supersonic Shock Profile</h4>
                                 <p>Mach 1.2+ oblique shockwave interaction</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
+                </div>
 
-                    <!-- FEA Structural Simulations -->
+                <!-- FEA Structural Simulations -->
+                <div class="sim-group">
                     <div class="sim-section-header">
+                        <h3>Structural &amp; Mechanical Stress Analysis</h3>
                         <span class="tech-tag tag-structural">FEA</span>
-                        <h3>Structural & Mechanical Stress Analysis</h3>
                     </div>
                     <div class="sim-grid">
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/Mech I.png')">
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/Mech I.png', 'von Mises Stress Distribution')"
+                            onkeydown="handleCardKey(event, '../Media and Material/Mech I.png', 'von Mises Stress Distribution')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/Mech I.png" alt="Airframe FEA Stress">
                             </div>
                             <div class="sim-card-info">
                                 <h4>von Mises Stress Distribution</h4>
-                                <p>Airframe structural loading & yield criteria assessment</p>
+                                <p>Airframe structural loading &amp; yield criteria assessment</p>
                             </div>
-                        </div>
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/Mech II.png')">
+                        </article>
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/Mech II.png', 'Displacement & Deformation')"
+                            onkeydown="handleCardKey(event, '../Media and Material/Mech II.png', 'Displacement & Deformation')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/Mech II.png" alt="Deformation FEA">
                             </div>
                             <div class="sim-card-info">
-                                <h4>Displacement & Deformation</h4>
+                                <h4>Displacement &amp; Deformation</h4>
                                 <p>Deflection contours under maximum launch acceleration</p>
                             </div>
-                        </div>
-                        <div class="sim-card" onclick="openLightbox('../Media and Material/Mech III.png')">
+                        </article>
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/Mech III.png', 'Fin Retention Stress Field')"
+                            onkeydown="handleCardKey(event, '../Media and Material/Mech III.png', 'Fin Retention Stress Field')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/Mech III.png" alt="Fin Stress Analysis">
                             </div>
@@ -146,9 +154,10 @@
                                 <h4>Fin Retention Stress Field</h4>
                                 <p>Structural load concentration at fin flutter root</p>
                             </div>
-                        </div>
-                        <div class="sim-card"
-                            onclick="openLightbox('../Media and Material/Fin III Composite - Copy.png')">
+                        </article>
+                        <article class="sim-card is-clickable" role="button" tabindex="0"
+                            onclick="openLightbox('../Media and Material/Fin III Composite - Copy.png', 'Composite Fin Layup FEA')"
+                            onkeydown="handleCardKey(event, '../Media and Material/Fin III Composite - Copy.png', 'Composite Fin Layup FEA')">
                             <div class="sim-media-container">
                                 <img src="../Media and Material/Fin III Composite - Copy.png" alt="Composite Fin FEA">
                             </div>
@@ -156,74 +165,88 @@
                                 <h4>Composite Fin Layup FEA</h4>
                                 <p>Carbon fiber composite ply shear and bending stress</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
+                </div>
 
-                    <!-- Modal Vibrational Analysis (Videos) -->
+                <!-- Modal Vibrational Analysis -->
+                <div class="sim-group">
                     <div class="sim-section-header">
-                        <span class="tech-tag tag-cad">Modal</span>
                         <h3>Dynamic Vibrational Modes</h3>
+                        <span class="tech-tag tag-cad">Modal</span>
                     </div>
-                    <div class="sim-grid sim-grid-2">
-                        <div class="sim-card">
+                    <div class="sim-grid">
+                        <article class="sim-card">
                             <div class="sim-media-container">
                                 <video autoplay loop muted playsinline>
-                                    <source src="../Media and Material/Bending Fundamental Mode Fin - Copy.mp4"
-                                        type="video/mp4">
+                                    <source src="../Media and Material/Bending Fundamental Mode Fin - Copy.mp4" type="video/mp4">
                                 </video>
                             </div>
                             <div class="sim-card-info">
                                 <h4>Fin Bending Mode</h4>
                                 <p>First fundamental bending vibration mode shape</p>
                             </div>
-                        </div>
-                        <div class="sim-card">
+                        </article>
+                        <article class="sim-card">
                             <div class="sim-media-container">
                                 <video autoplay loop muted playsinline>
-                                    <source src="../Media and Material/Torsional Fundamental Mode Fin - Copy.mp4"
-                                        type="video/mp4">
+                                    <source src="../Media and Material/Torsional Fundamental Mode Fin - Copy.mp4" type="video/mp4">
                                 </video>
                             </div>
                             <div class="sim-card-info">
                                 <h4>Fin Torsional Mode</h4>
                                 <p>First fundamental torsional flutter vibration mode</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
-
                 </div>
 
-                <!-- Lightbox Modal -->
-                <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()">
-                    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-                    <img id="lightboxImg" class="lightbox-content" src="" alt="Simulation Preview"
-                        onclick="event.stopPropagation()">
+                <div style="margin-top: 3.5rem;">
+                    <a href="../projects.html" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Back to All Projects</span>
+                    </a>
                 </div>
-
-                <script>
-                    function openLightbox(src) {
-                        const modal = document.getElementById('lightboxModal');
-                        const img = document.getElementById('lightboxImg');
-                        img.src = src;
-                        modal.classList.add('active');
-                    }
-                    function closeLightbox() {
-                        document.getElementById('lightboxModal').classList.remove('active');
-                    }
-                </script>
-
-                <!-- Back Navigation Button -->
-                <div class="text-center" style="margin-top: 5rem;">
-                    <a href="../projects.html" class="btn-sponsor" style="margin-top: 0;">&larr; Back to All
-                        Projects</a>
-                </div>
-
             </div>
         </section>
     </main>
 
+    <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Simulation preview" onclick="closeLightbox()">
+        <button type="button" class="lightbox-close" aria-label="Close preview" onclick="closeLightbox()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+        </button>
+        <div id="lightboxStage" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <script>
+        function openLightbox(src, alt) {
+            const modal = document.getElementById('lightboxModal');
+            const stage = document.getElementById('lightboxStage');
+            stage.innerHTML = '';
+            const img = document.createElement('img');
+            img.className = 'lightbox-content';
+            img.src = src;
+            img.alt = alt || 'Simulation Preview';
+            stage.appendChild(img);
+            modal.classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('active');
+        }
+        function handleCardKey(event, src, alt) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openLightbox(src, alt);
+            }
+        }
+    </script>
+
     <div id="footer-placeholder"></div>
-    <script src="../components.js?v=2" data-base="../"></script>
+    <script src="../components.js?v=3" data-base="../"></script>
     <script src="../script.js"></script>
 </body>
 

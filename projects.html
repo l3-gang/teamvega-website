@@ -1,42 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Team Vega</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div id="navbar-placeholder"></div>
 
     <header class="page-header">
-        <h1 class="page-title">Our Projects</h1>
-        <p class="page-subtitle">Exploring our fleet of high-powered sounding rockets.</p>
+        <div class="page-header-inner">
+            <h1 class="page-title">Our Projects</h1>
+            <p class="page-subtitle">Exploring our fleet of high-powered sounding rockets.</p>
+        </div>
     </header>
 
     <main>
         <section class="section">
-            <div class="section-container">
-                <div class="fleet-grid">
-                    <a href="projects/inspace-2026.html" class="fleet-card-link">
-                        <div class="fleet-card">
-                            <div class="fleet-img-container">
-                                <img src="Media and Material/Airframe Photo Transparent I - Copy.png" alt="INSPACe - 2026" style="object-fit: contain; padding: 1rem;">
+            <div class="container">
+                <a href="projects/inspace-2026.html" class="project-feature">
+                    <div class="project-feature-media is-v1">
+                        <img src="Media and Material/V1_viz_cutout.png" alt="V1 Sounding Rocket CAD Render">
+                    </div>
+                    <div class="project-feature-body">
+                        <h2>V1</h2>
+                        <p>High-powered sounding rocket engineered for the IN-SPACe Model Rocketry Competition 2026 and showcased at Bengaluru Space Expo 2026. View vehicle specifications and CFD/FEA simulation results.</p>
+
+                        <dl class="project-quick-specs">
+                            <div class="quick-spec">
+                                <dt>Target Apogee</dt>
+                                <dd class="tabular">1000m</dd>
                             </div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                                <h3 style="margin: 0;">INSPACe - 2026</h3>
-                                <span style="color: var(--accent); font-weight: 700; font-family: var(--font-heading);">Explore Details &rarr;</span>
+                            <div class="quick-spec">
+                                <dt>Motor</dt>
+                                <dd>COTS KNSB</dd>
                             </div>
-                            <p>High-Power Sounding Rocket Development & Launch Competition. View mission overview and technical outline.</p>
-                        </div>
-                    </a>
-                </div>
+                            <div class="quick-spec">
+                                <dt>Recovery System</dt>
+                                <dd>Single Stage Reefed</dd>
+                            </div>
+                            <div class="quick-spec">
+                                <dt>Payload Capacity</dt>
+                                <dd class="tabular">1 kg</dd>
+                            </div>
+                        </dl>
+
+                        <span class="inline-arrow-link">
+                            <span>Explore Details</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="projects/inspace-2026.html" class="project-feature">
+                    <div class="project-feature-media is-cansat">
+                        <img src="Media and Material/Guidedparafoil_cutout.png" alt="Guided Parafoil CanSat CAD Render">
+                    </div>
+                    <div class="project-feature-body">
+                        <h2>Guided Parafoil CanSat</h2>
+                        <p>Autonomous steerable parafoil CAN-7U-SAT payload carried aboard V1 for the IN-SPACe Model Rocketry Competition 2026 and presented at Bengaluru Space Expo 2026.</p>
+
+                        <dl class="project-quick-specs">
+                            <div class="quick-spec">
+                                <dt>Carrier Vehicle</dt>
+                                <dd>V1 Sounding Rocket</dd>
+                            </div>
+                            <div class="quick-spec">
+                                <dt>Payload Mass</dt>
+                                <dd class="tabular">1 kg</dd>
+                            </div>
+                            <div class="quick-spec">
+                                <dt>Descent System</dt>
+                                <dd>Guided Parafoil</dd>
+                            </div>
+                            <div class="quick-spec">
+                                <dt>Events</dt>
+                                <dd>IN-SPACe &amp; BSX 2026</dd>
+                            </div>
+                        </dl>
+
+                        <span class="inline-arrow-link">
+                            <span>Explore Details</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
             </div>
         </section>
     </main>
 
     <div id="footer-placeholder"></div>
-    <script src="components.js?v=2"></script>
+    <script src="components.js?v=7"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
