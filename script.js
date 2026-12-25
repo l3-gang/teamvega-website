@@ -548,13 +548,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 hoverShift: '112px'
             },
             {
-                name: 'VegaBond',
+                name: 'More Projects',
                 href: 'projects.html',
-                image: 'Media and Material/V1_viz_cutout.png',
+                image: 'Media and Material/Supersonic_cutout.png',
                 description: 'Coming Soon™',
                 color: '#ff7b1c',
-                tintIntensity: 0.52,
-                spriteHeight: '224px',
+                tintIntensity: 0.48,
+                spriteHeight: '220px',
                 hoverShift: '132px'
             }
         ]);

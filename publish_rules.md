@@ -97,4 +97,5 @@ Keep this table up to date after every publish.
 |---|---|---|---|---|
 | v1 (original) | before 2026-12-23 | `live-v1-2026-12-23` | `backup/live-v1` | Site live on teamvega.space before the redesign. Restore point. |
 | v2 (redesign) | 2026-12-23 | `live-v2-2026-12-23` | `release/v2` | Dark scroll-choreographed hero, V1, Guided Parafoil CanSat, VegaBond placeholder, events restructure, favicons. Published to master (commit 5cf7e3a). Restore point before v3. |
-| v3 | 2026-12-24 | `live-v3-2026-12-24` | `release/v3` | Homepage intro autoscroll (stops on user input). |
+| v3 | 2026-12-24 | `live-v3-2026-12-24` | `backup/live-v3` | Homepage intro autoscroll (stops on user input). Restore point before v4. |
+| v4 | 2026-12-25 | `live-v4-2026-12-25` | `release/v4` | Replace VegaBond tab with More Projects (Coming Soon™) using Supersonic CFD cutout. |
